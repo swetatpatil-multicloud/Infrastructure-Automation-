@@ -1,348 +1,190 @@
-# E-Commerce Microservices Application
+# E-Commerce Microservices Application : E-Commerce Microservices Deployment using Terraform, Docker & AWS
 
-A full-stack MERN e-commerce application built with microservices architecture, featuring 4 separate Node.js backend services and a React frontend.
+Deployed a full-stack microservices-based e-commerce application on AWS using Terraform, Docker, and MongoDB Atlas, automating infrastructure provisioning and container deployment on EC2.
 
-## 🏗️ Architecture Overview
+## 📌 Project Overview
 
-This application demonstrates modern microservices architecture with the following components:
+This project demonstrates a complete **DevOps pipeline** to deploy a **multi-service Node.js e-commerce application** using:
 
-```
-Frontend (React) → API Gateway → Microservices
-                                    ├── User Service (3001)
-                                    ├── Product Service (3002)
-                                    ├── Cart Service (3003)
-                                    └── Order Service (3004)
-```
+- Terraform (Infrastructure as Code)
+- AWS EC2 (Cloud Infrastructure)
+- Docker (Containerization)
+- Git & GitHub (Version Control)
+- MongoDB Atlas (Database)
+- Nginx-ready microservices architecture
 
-## 🔧 Technology Stack
+The application consists of **4 backend microservices** and is deployed on AWS using automated infrastructure provisioning.
+
+## 🏗️ Architecture
+
+### 🔷 System Architecture
+
+
+
+               ┌────────────────────┐
+               │      User Browser   │
+               └─────────┬──────────┘
+                         │
+                         ▼
+              ┌──────────────────────┐
+              │   AWS EC2 Instance   │
+              │ (Terraform Created)  │
+              └─────────┬────────────┘
+                        │
+    ┌───────────────────┼───────────────────┐
+    ▼                   ▼                   ▼
+    ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+│ User Service│ │ Product Svc │ │ Cart Service│
+│ :3001 │ │ :3002 │ │ :3003 │
+└──────┬──────┘ └──────┬──────┘ └──────┬──────┘
+│ │ │
+└──────────┬──────┴──────┬─────────┘
+▼ ▼
+┌────────────────────────┐
+│ Order Service :3004 │
+└────────────────────────┘
+│
+▼
+┌────────────────────────┐
+│ MongoDB Atlas Cloud │
+└────────────────────────┘
+
+
+### Infrastructure
+- Terraform
+- AWS (EC2, VPC, Subnet, IGW, Route Table, Security Groups)
+
+### Containerization
+- Docker
+- DockerHub
 
 ### Backend
-- **Runtime**: Node.js with Express.js
-- **Database**: MongoDB with Mongoose ODM
-- **Authentication**: JWT tokens
-- **Architecture**: RESTful APIs with microservices
+- Node.js
+- Express.js
+- MongoDB (Mongoose)
 
-### Frontend
-- **Framework**: React 18
-- **Routing**: React Router
-- **State Management**: React Query + Context API
-- **HTTP Client**: Axios
-- **Styling**: CSS3 with responsive design
+### Cloud Database
+- MongoDB Atlas
 
-## 📦 Microservices
+### DevOps Tools
+- Git
+- GitHub
 
-### 1. User Service (Port 3001)
-- User registration and authentication
-- Profile management
-- JWT token generation and validation
-- User data persistence
+## Features
 
-**Endpoints:**
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User authentication
-- `GET /api/auth/me` - Get current user
-- `GET /api/users/profile` - Get user profile
-- `PUT /api/users/profile` - Update user profile
+✔ Automated AWS infrastructure provisioning  
+✔ Multi-container microservices architecture  
+✔ Auto Docker deployment via EC2 user-data script  
+✔ Secure MongoDB Atlas integration  
+✔ Public IP-based service access  
+✔ Scalable cloud-ready setup  
 
-### 2. Product Service (Port 3002)
-- Product catalog management
-- Category management
-- Product search and filtering
-- Inventory tracking
+---
 
-**Endpoints:**
-- `GET /api/products` - Get products with filtering/pagination
-- `GET /api/products/:id` - Get single product
-- `POST /api/products` - Create product (admin)
-- `PUT /api/products/:id` - Update product (admin)
-- `DELETE /api/products/:id` - Soft delete product (admin)
-- `GET /api/categories` - Get all categories
-- `POST /api/categories` - Create category (admin)
+## Microservices
 
-### 3. Cart Service (Port 3003)
-- Shopping cart management
-- Add/remove/update cart items
-- Cart validation
-- Integration with Product Service
+| Service | Port | Description |
+|--------|------|-------------|
+| User Service | 3001 | Authentication & user management |
+| Product Service | 3002 | Product catalog |
+| Cart Service | 3003 | Shopping cart |
+| Order Service | 3004 | Order processing |
 
-**Endpoints:**
-- `GET /api/cart/:userId` - Get user's cart
-- `POST /api/cart/:userId/items` - Add item to cart
-- `PUT /api/cart/:userId/items/:productId` - Update cart item
-- `DELETE /api/cart/:userId/items/:productId` - Remove cart item
-- `DELETE /api/cart/:userId` - Clear entire cart
-- `POST /api/cart/:userId/validate` - Validate cart items
+---
 
-### 4. Order Service (Port 3004)
-- Order creation and management
-- Payment processing simulation
-- Order status tracking
-- Integration with Cart and Product Services
+## Terraform Infrastructure
 
-**Endpoints:**
-- `GET /api/orders/user/:userId` - Get user's orders
-- `GET /api/orders/:id` - Get single order
-- `POST /api/orders` - Create new order
-- `PUT /api/orders/:id/status` - Update order status
-- `DELETE /api/orders/:id` - Cancel order
-- `POST /api/payments/process` - Process payment
-- `POST /api/payments/refund` - Process refund
+Terraform provisions:
 
-## 🚀 Getting Started
+- VPC
+- Public Subnet
+- Internet Gateway
+- Route Table
+- Security Group
+- EC2 Instance (Ubuntu)
 
-### Prerequisites
-- Node.js 16+ and npm
-- MongoDB (local or cloud instance)
+---
 
-### Installation
+## Deployment Steps
 
-1. **Clone the repository**
-```bash
-git clone <repository-url>
-cd ecommerce-microservices
-```
+### Clone repository
+(https://github.com/AtharvaAI/E-CommerceStore)
+cd terraform
 
-2. **Install dependencies for each service**
-```bash
+Initialize Terraform > terraform init
+Deploy infrastructure > terraform apply
+Access EC2 instance > ssh -i key.pem ubuntu@<public-ip>
+Verify containers > docker ps
 
-# Install User Service dependencies
-cd backend/user-service && npm install
+### Service Endpoints
 
-# Install Product Service dependencies
-cd ../product-service && npm install
+Replace <EC2_PUBLIC_IP>:
 
-# Install Cart Service dependencies
-cd ../cart-service && npm install
+User Service → http://<EC2_PUBLIC_IP>:3001/health
+Product Service → http://<EC2_PUBLIC_IP>:3002/health
+Cart Service → http://<EC2_PUBLIC_IP>:3003/health
+Order Service → http://<EC2_PUBLIC_IP>:3004/health
 
-# Install Order Service dependencies
-cd ../order-service && npm install
+### Key Learnings
+1) Infrastructure as Code using Terraform
+2) Cloud networking (VPC, Subnets, IGW)
+3) Docker container lifecycle on EC2
+4) Microservices deployment strategy
+5) Debugging real-world DevOps failures
+6) Git history cleanup & repository hygiene
 
-# Install Frontend dependencies
-cd ../../frontend && npm install
-```
+### Security Notes
+.terraform/ is excluded via .gitignore
+Terraform state files are NOT committed
+MongoDB credentials managed via environment variables
 
-3. **Set up environment variables**
+### FINAL RESULT (NOW WE HAVE)
 
-Create `.env` files in each service directory:
+1) Production-style DevOps project
+2) Cloud-deployed microservices
+3) Infrastructure as Code (Terraform)
+4) Portfolio-ready GitHub repo
+5) Interview-ready architecture understanding
 
-**backend/user-service/.env:**
-```env
-PORT=3001
-MONGODB_URI=mongodb://localhost:27017/ecommerce_users
-JWT_SECRET=your-jwt-secret-key
-```
+## Screenshots:
 
-**backend/product-service/.env:**
-```env
-PORT=3002
-MONGODB_URI=mongodb://localhost:27017/ecommerce_products
-```
+### Docker image push
 
-**backend/cart-service/.env:**
-```env
-PORT=3003
-MONGODB_URI=mongodb://localhost:27017/ecommerce_carts
-PRODUCT_SERVICE_URL=http://localhost:3002
-```
+<img width="940" height="329" alt="image" src="https://github.com/user-attachments/assets/12908316-8767-41be-8a38-85f74ebf880f" />
+<img width="940" height="366" alt="image" src="https://github.com/user-attachments/assets/bdc6cb00-3283-487c-ad7c-1154b6b81030" />
+<img width="940" height="376" alt="image" src="https://github.com/user-attachments/assets/bd293764-fa8c-424c-9142-4c1a9db511fc" />
+<img width="940" height="355" alt="image" src="https://github.com/user-attachments/assets/96cc69ca-da6c-45c6-a3c6-b1abd134f564" />
 
-**backend/order-service/.env:**
-```env
-PORT=3004
-MONGODB_URI=mongodb://localhost:27017/ecommerce_orders
-CART_SERVICE_URL=http://localhost:3003
-PRODUCT_SERVICE_URL=http://localhost:3002
-USER_SERVICE_URL=http://localhost:3001
-```
+### Instance created via terraform:
 
-**frontend/.env:**
-```env
-REACT_APP_USER_SERVICE_URL=http://localhost:3001
-REACT_APP_PRODUCT_SERVICE_URL=http://localhost:3002
-REACT_APP_CART_SERVICE_URL=http://localhost:3003
-REACT_APP_ORDER_SERVICE_URL=http://localhost:3004
-```
+<img width="891" height="678" alt="image" src="https://github.com/user-attachments/assets/cbfa61e1-fbba-4ac3-afd5-74dd66c563c6" />
 
-### Running the Application
+<img width="940" height="503" alt="image" src="https://github.com/user-attachments/assets/1d2d5249-bec1-4759-a36f-94672b8161f0" />
+
+<img width="1883" height="987" alt="image" src="https://github.com/user-attachments/assets/fe8e8888-4c9a-468d-a424-f5b7b3125402" />
 
 
-** Run services individually**
+### Docker Desktop image:
+<img width="1393" height="638" alt="image" src="https://github.com/user-attachments/assets/0b0f1a4a-75e5-47d5-8ce2-0e1738bb456f" />
 
-Terminal 1 - User Service:
-```bash
-cd backend/user-service && npm start
-```
+### Docker Hub image:
+<img width="1867" height="647" alt="image" src="https://github.com/user-attachments/assets/ebd1e29d-5149-48a9-a5c7-5b13582235a4" />
 
-Terminal 2 - Product Service:
-```bash
-cd backend/product-service && npm start
-```
+### Services running on assigned ports:
 
-Terminal 3 - Cart Service:
-```bash
-cd backend/cart-service && npm start
-```
+<img width="826" height="169" alt="image" src="https://github.com/user-attachments/assets/a7abc19e-9389-47af-8de0-4a0396478e0f" />
 
-Terminal 4 - Order Service:
-```bash
-cd backend/order-service && npm start
-```
+<img width="788" height="165" alt="image" src="https://github.com/user-attachments/assets/f9bde4e2-e307-46dc-8cd2-ac8027280b35" />
 
-Terminal 5 - Frontend:
-```bash
-cd frontend && npm start
-```
+<img width="656" height="159" alt="image" src="https://github.com/user-attachments/assets/624d9fff-f2a6-480b-b6e6-368f0ac35f7a" />
 
-The application will be available at:
-- Frontend: http://localhost:3000
-- User Service: http://localhost:3001
-- Product Service: http://localhost:3002
-- Cart Service: http://localhost:3003
-- Order Service: http://localhost:3004
+<img width="729" height="163" alt="image" src="https://github.com/user-attachments/assets/29628d6d-9c65-4b0e-9de4-236aa0b86ec3" />
 
-## 🎯 Features
+<img width="940" height="206" alt="image" src="https://github.com/user-attachments/assets/6253360b-d31a-419d-af8c-420aab838a17" />
 
-### User Features
-- **Authentication**: Register and login with JWT tokens
-- **Product Browsing**: View products with search, filtering, and pagination
-- **Shopping Cart**: Add, update, and remove items
-- **Checkout Process**: Complete order placement with shipping and payment
-- **Order Management**: View order history and track status
-- **Profile Management**: Update personal information and addresses
+### Screenshot for terminating instance as a part of project:
+<img width="1888" height="1026" alt="image" src="https://github.com/user-attachments/assets/37efc633-5e86-4932-aaa2-f636bdc15e01" />
 
-### Admin Features (Future Enhancement)
-- Product and category management
-- Order status updates
-- Inventory management
-- User management
+<img width="1885" height="971" alt="image" src="https://github.com/user-attachments/assets/246a9659-24b1-4c85-9255-f6db91ef4f3a" />
 
-### Technical Features
-- **Microservices Architecture**: Loosely coupled services
-- **RESTful APIs**: Standard HTTP methods and status codes
-- **Data Validation**: Input validation and error handling
-- **Cross-Service Communication**: HTTP-based service interactions
-- **Responsive Design**: Mobile-friendly user interface
-- **Error Handling**: Comprehensive error management
-- **Loading States**: User-friendly loading indicators
 
-## 📁 Project Structure
-
-```
-ecommerce-microservices/
-├── backend/
-│   ├── user-service/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── middleware/
-│   │   ├── server.js
-│   │   └── package.json
-│   ├── product-service/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── server.js
-│   │   └── package.json
-│   ├── cart-service/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── server.js
-│   │   └── package.json
-│   └── order-service/
-│       ├── models/
-│       ├── routes/
-│       ├── server.js
-│       └── package.json
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── contexts/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.js
-│   │   └── index.js
-│   └── package.json
-├── package.json
-└── README.md
-```
-
-## 🔧 API Testing
-
-You can test the APIs using tools like Postman or curl:
-
-```bash
-# Health check for all services
-curl http://localhost:3001/health
-curl http://localhost:3002/health
-curl http://localhost:3003/health
-curl http://localhost:3004/health
-
-# Register a new user
-curl -X POST http://localhost:3001/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"firstName":"John","lastName":"Doe","email":"john@example.com","password":"password123"}'
-
-# Get products
-curl http://localhost:3002/api/products
-
-# Get categories
-curl http://localhost:3002/api/categories
-```
-
-## 🚀 Deployment
-
-### Production Considerations
-
-1. **Environment Variables**: Use proper environment variable management
-2. **Database**: Use MongoDB Atlas or other managed database services
-3. **Process Management**: Use PM2 or similar for process management
-4. **Load Balancing**: Implement load balancing for high availability
-5. **Monitoring**: Add logging and monitoring solutions
-6. **Security**: Implement rate limiting, CORS, and other security measures
-
-### Docker Deployment (Future Enhancement)
-
-Each service can be containerized with Docker:
-
-```dockerfile
-# Example Dockerfile for a service
-FROM node:16-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install --production
-COPY . .
-EXPOSE 3001
-CMD ["npm", "start"]
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For support and questions:
-- Check the documentation
-- Review API endpoints and expected payloads
-- Ensure all services are running
-- Verify database connections
-- Check environment variables
-
-## 🔮 Future Enhancements
-
-- **API Gateway**: Centralized request routing and authentication
-- **Docker Containerization**: Full containerization with docker-compose
-- **Message Queues**: Async communication between services
-- **Caching**: Redis caching for improved performance
-- **Search Engine**: Elasticsearch for advanced product search
-- **File Upload**: Image upload and management
-- **Email Service**: Order confirmations and notifications
-- **Admin Dashboard**: Administrative interface
-- **Analytics**: Order and user analytics
-- **Payment Integration**: Real payment gateway integration
